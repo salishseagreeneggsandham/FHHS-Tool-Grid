@@ -69,8 +69,8 @@ The table above assumes deep and bit sockets lie flat (about 207 units), which i
 - Gridfinity: 42 mm grid, 7 mm height units, standard baseplate profile.
 - Magnets: [yes or no]. Without magnets, the baseplate is thinner and cheaper.
 - Baseplate tiles sized to the bed. X1C bed is 256 mm (6 x 6 units max). H2D allows about 7 units [verify H2D single-nozzle print area].
-  - Drawer A on the H2D: columns 7 + 6 + 6, rows 5 + 4 = 6 tiles.
-  - Drawer A on the X1C: columns 5 + 5 + 5 + 4, rows 5 + 4 = 8 tiles.
+  - Drawer B on the H2D: columns 7 + 6 + 6, rows 5 + 4 = 6 tiles.
+  - Drawer B on the X1C: columns 5 + 5 + 5 + 4, rows 5 + 4 = 8 tiles.
 - Color code: [SAE color] and [metric color]. Stick with one PETG color for bodies and use a second color for labels, or color the whole module.
 - Labels: embossed or multicolor size text on every position.
 - Socket holders are sized from the drive square plus each socket's outside diameter, so the main measurement job is the outside diameter and length of each socket.
@@ -83,10 +83,11 @@ Each phase has a deliverable and a "done when" test.
 - Confirm the floor dimensions of each drawer and the clear height to the drawer above.
 - Caliper every socket: outside diameter at the drive end and the wrench end, plus overall length. Log them in a spreadsheet in `reference/`.
 - Print a fit test: a 2 x 2 baseplate and a 1 x 1 bin on each printer. Save the working settings in `print-profiles/`.
+- Fit test result (Dec 4, 2026): PASSED. The 1 x 1 and 2 x 1 test bins seat cleanly in both the new 2 x 2 plate and the existing blue baseplate. [Record which printer and slicer settings were used.]
 - Done when: the measurement table is complete and the fit test seats with no rocking on both printers.
 
 ### Phase 1: Baseplates
-- Drawer A (5 in drawer): an existing blue 19 x 9 baseplate is already installed and doesn't move. Keep it if the Phase 0 test bins seat cleanly in it; otherwise replace it with generated tiles.
+- Drawer A (5 in drawer): an existing blue 19 x 9 baseplate is already installed and doesn't move. The test bins seat cleanly in it, so it stays.
 - Drawer B (top drawer): print tiles from `cad/cadquery/baseplate.py` (6 tiles on the H2D, 8 on the X1C). Lay the tiles in, measure the real gaps, then generate the filler strips.
 - Done when: both drawers have a full baseplate that doesn't shift when the drawer slams.
 
@@ -118,14 +119,12 @@ Each phase has a deliverable and a "done when" test.
 - Good student jobs: measuring sockets, fit testing, labeling and photo documentation.
 
 ## 6. Starting point
-1. Print the Phase 0 fit test (`stl/fit_test/`) and try the bins in both the new 2 x 2 test plate and the existing blue baseplate.
-2. Print the Drawer B tiles (`stl/baseplate_kobalt_5drawer/`).
-3. Caliper the 22 sockets in the 1/4 in shallow set (drive-end outside diameter and overall length) for the Phase 2 pilot.
+1. Print the Drawer B tiles (`stl/baseplate_kobalt_5drawer/`).
+2. Caliper the 22 sockets in the 1/4 in shallow set (drive-end outside diameter and overall length) for the Phase 2 pilot.
 
 ## 7. Open questions
 - Which green drawers are A and B.
 - Is the blue top chest part of v1?
-- Do the Phase 0 test bins seat cleanly in the existing blue baseplate?
 - Magnets or no magnets.
 - SAE and metric colors.
 - Hex key sizes in the two yellow holders.
