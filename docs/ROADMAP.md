@@ -118,9 +118,9 @@ Each phase has a deliverable and a "done when" test.
 - Good student jobs: measuring sockets, fit testing, labeling and photo documentation.
 
 ## 6. Starting point
-1. Confirm the measurements marked [measure] in Section 2.
-2. Generate and print the Phase 0 fit test.
-3. Write the baseplate tile script for Drawer A (Phase 1).
+1. Print the Phase 0 fit test (`stl/fit_test/`) and try the bins in both the new 2 x 2 test plate and the existing blue baseplate.
+2. Print the Drawer B tiles (`stl/baseplate_kobalt_5drawer/`).
+3. Caliper the 22 sockets in the 1/4 in shallow set (drive-end outside diameter and overall length) for the Phase 2 pilot.
 
 ## 7. Open questions
 - Which green drawers are A and B.
