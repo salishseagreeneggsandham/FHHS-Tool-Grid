@@ -19,37 +19,70 @@
   "side_gap_each_mm": 3.0,
   "back_gap_mm": 26.0,
   "printer": "h2d",
+  "connectors": true,
+  "plate_height_mm": 7.05,
   "parts": [
     {
-      "file": "baseplate_7x5.stl",
+      "file": "tile_r1c1_7x5.stl",
       "qty": 1,
       "size_mm": [
         294.0,
-        210.0
+        210.0,
+        7.05
       ]
     },
     {
-      "file": "baseplate_7x4.stl",
+      "file": "tile_r1c2_6x5.stl",
+      "qty": 1,
+      "size_mm": [
+        252.0,
+        210.0,
+        7.05
+      ]
+    },
+    {
+      "file": "tile_r1c3_6x5.stl",
+      "qty": 1,
+      "size_mm": [
+        252.0,
+        210.0,
+        7.05
+      ]
+    },
+    {
+      "file": "tile_r2c1_7x4.stl",
       "qty": 1,
       "size_mm": [
         294.0,
-        168.0
+        168.0,
+        7.05
       ]
     },
     {
-      "file": "baseplate_6x5.stl",
-      "qty": 2,
+      "file": "tile_r2c2_6x4.stl",
+      "qty": 1,
       "size_mm": [
         252.0,
-        210.0
+        168.0,
+        7.05
       ]
     },
     {
-      "file": "baseplate_6x4.stl",
-      "qty": 2,
+      "file": "tile_r2c3_6x4.stl",
+      "qty": 1,
       "size_mm": [
         252.0,
-        168.0
+        168.0,
+        7.05
+      ]
+    },
+    {
+      "file": "clip_butterfly.stl",
+      "qty": 30,
+      "size_mm": [
+        20.0,
+        10.0,
+        1.5
       ]
     },
     {

@@ -44,6 +44,8 @@ def main():
     ap.add_argument("--printer", choices=PRINTERS, default="x1c")
     ap.add_argument("--out", type=Path, default=Path("out"))
     ap.add_argument("--step", action="store_true", help="also write STEP files")
+    ap.add_argument("--no-connectors", dest="connectors", action="store_false",
+                    help="plain lite tiles with no skirt or butterfly clips")
     a = ap.parse_args()
 
     bed = PRINTERS[a.printer]
@@ -58,17 +60,28 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     parts = []
-    shapes = {}
-    for ci, c in enumerate(cols):
-        for ri, r in enumerate(rows):
-            shapes.setdefault((c, r), gf.baseplate(c, r))
-    for (c, r), shape in shapes.items():
-        count = sum(1 for cc in cols for rr in rows if (cc, rr) == (c, r))
-        name = f"baseplate_{c}x{r}"
-        cq.exporters.export(shape, str(out / f"{name}.stl"))
-        if a.step:
-            cq.exporters.export(shape, str(out / f"{name}.step"))
-        parts.append({"file": f"{name}.stl", "qty": count, "size_mm": [c * gf.GRID, r * gf.GRID]})
+    height = gf.BP_H + (gf.SKIRT_H if a.connectors else 0.0)
+    n_clips = 0
+    # Tiles are named by position: row 1 is the front of the drawer, column 1 is the left.
+    for ri, r in enumerate(rows):
+        for ci, c in enumerate(cols):
+            joints = []
+            if a.connectors:
+                if ci > 0: joints.append("left")
+                if ci < len(cols) - 1: joints.append("right")
+                if ri > 0: joints.append("front")
+                if ri < len(rows) - 1: joints.append("back")
+            shape = gf.baseplate(c, r, skirt=a.connectors, joints=joints)
+            name = f"tile_r{ri + 1}c{ci + 1}_{c}x{r}"
+            cq.exporters.export(shape, str(out / f"{name}.stl"))
+            if a.step:
+                cq.exporters.export(shape, str(out / f"{name}.step"))
+            parts.append({"file": f"{name}.stl", "qty": 1, "size_mm": [c * gf.GRID, r * gf.GRID, round(height, 2)]})
+            # Count each joint once: from the left and front side of every joint.
+            n_clips += (r - 1) * ("right" in joints) + (c - 1) * ("back" in joints)
+    if n_clips:
+        cq.exporters.export(gf.clip(), str(out / "clip_butterfly.stl"))
+        parts.append({"file": "clip_butterfly.stl", "qty": n_clips, "size_mm": [gf.CLIP_LEN, gf.CLIP_WING, gf.CLIP_T]})
 
     # Filler strips. Side strips run the depth of the grid; the back strip runs the full width.
     for label, length, width, qty in [
@@ -80,7 +93,7 @@ def main():
             continue
         seg = round(pieces[0], 1)
         name = f"spacer_{label}_{seg:.0f}x{width:.1f}"
-        cq.exporters.export(gf.spacer(seg, width), str(out / f"{name}.stl"))
+        cq.exporters.export(gf.spacer(seg, width, height), str(out / f"{name}.stl"))
         parts.append({"file": f"{name}.stl", "qty": qty * len(pieces), "size_mm": [seg, round(width, 1)]})
 
     summary = {
@@ -91,6 +104,8 @@ def main():
         "side_gap_each_mm": round(side_gap, 1),
         "back_gap_mm": round(back_gap, 1),
         "printer": a.printer,
+        "connectors": a.connectors,
+        "plate_height_mm": round(height, 2),
         "parts": parts,
     }
     (out / "parts.json").write_text(json.dumps(summary, indent=2))
