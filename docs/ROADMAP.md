@@ -20,19 +20,23 @@ Anything in [brackets] is unverified and needs a measurement or a decision.
 
 Read from the photos. Measure at the drawer floor, not the top lip, because the walls flange inward.
 
-| Cabinet | Inside width | Inside depth | Rim height above mat | Clear height to drawer above |
-|---|---|---|---|---|
-| Green cabinet [brand/model] | about 31.75 to 32 in | about 16 in | about 2 in | [measure] |
-| Blue Kobalt | about 14.5 to 15 in | about 13 to 15.5 in [photos unclear] | [measure] | [measure] |
+The green cabinet is the Kobalt 5-Drawer Mobile Cabinet (box label: 36 in W x 18.1 in D x 37.8 in H). The label appears to list (4) 5 in drawers [confirm the drawer heights]. The blue Kobalt is a top chest sitting on it.
+
+| Drawer | Inside width | Inside depth | Clear height (floor to whatever is above) |
+|---|---|---|---|
+| Green, top drawer | about 31.75 to 32 in | about 16 in | about 2.9 in (73 mm) to the cabinet's top frame |
+| Green, 5 in drawers | same | same | [measure] |
+| Green, bottom deep drawer | same | same | about 10 in [verify] |
+| Blue top chest drawer | about 14.5 to 15 in | about 13 to 15.5 in [photos unclear] | rim about 3 in, clear height [measure] |
 
 ### Grid fit (42 mm Gridfinity unit)
 - Green: 32 in = 813 mm. 19 units = 798 mm, which leaves about 8 to 15 mm side to side. 16 in = 406 mm. 9 units = 378 mm, which leaves about 28 mm front to back (use a printed spacer strip at the back). Result: 19 x 9 fits, which matches the README.
-- Blue Kobalt: about 8 x 7 to 8 x 9 units, depending on the confirmed depth [verify].
+- Blue top chest: about 8 x 7 to 8 x 9 units, depending on the confirmed depth [verify]. Not part of v1 unless decided otherwise.
 
-### Height is the tightest limit
-With a rim of about 2 in (51 mm), the stack has to fit: baseplate (about 5 mm) + bin floor + tool.
-- Deep sockets, bit sockets, ratchets and extensions lie flat.
-- Shallow sockets stand on drive-size posts only if they clear. 1/2 in shallow sockets may be right at the limit [check after measuring the clear height to the drawer above].
+### Height decides the layout
+The stack is baseplate (about 5 mm) + holder floor (about 3 to 5 mm) + tool, plus a few mm of clearance.
+- Top drawer (73 mm): shallow sockets and 1/4 in deep sockets can stand. 3/8 and 1/2 in deep sockets [about 63 and 76 mm long, verify with calipers] must lie flat.
+- A 5 in drawer (if the clear height is about 4.5 in or 114 mm): every socket in the kit can stand upright, which roughly halves the socket footprint.
 
 ## 3. Kit inventory mapped to modules
 
@@ -56,10 +60,11 @@ Counts are from DEWALT's published contents. Footprints are rough estimates in g
 | | Total | 204 | | about 207 |
 
 ### Drawer plan
-About 207 units of holders will not fit in one 19 x 9 drawer (171 units). Plan on two drawers:
-- Drawer A, sockets: all socket modules, about 128 units.
-- Drawer B, drivers and hand tools: ratchets, extensions, adapters, wrenches and hex keys, about 80 units, which leaves room for future tools.
-- [Decide which physical drawers these are, and whether the blue Kobalt is part of this project.]
+The table above assumes deep and bit sockets lie flat (about 207 units), which is more than one 19 x 9 drawer holds (171 units). Recommended plan, pending the 5 in drawer measurement:
+- Drawer A, sockets, in a 5 in drawer with every socket standing: about 84 units (S-14 9, D-14 8, S-38 13, D-38 13, B-38 8, SP-38 4, S-12 14, D-12 15). About half the drawer stays free for future sockets.
+- Drawer B, drivers and hand tools, in the top drawer (73 mm clear is plenty for flat tools): ratchets, extensions, adapters, wrenches and hex keys, about 80 units.
+- Fallback if the 5 in drawers are too short: sockets in the top drawer with deep sockets lying flat (about 128 units).
+- [Confirm which physical drawers are A and B.]
 
 ## 4. Design standards (lock these in Phase 0)
 - Gridfinity: 42 mm grid, 7 mm height units, standard baseplate profile.
@@ -118,9 +123,10 @@ Each phase has a deliverable and a "done when" test.
 3. Write the baseplate tile script for Drawer A (Phase 1).
 
 ## 7. Open questions
-- Brand and model of the green cabinet, and which drawers are A and B.
-- Is the blue Kobalt cabinet part of v1?
-- Clear height from the drawer floor to the underside of the drawer above.
+- Clear height of the green 5 in drawers (floor to the underside of the drawer above). This decides whether sockets stand.
+- Which green drawers are A and B.
+- Is the blue top chest part of v1?
+- One photo shows a blue printed grid already in a green drawer. Is that an existing Gridfinity baseplate to reuse or match?
 - Magnets or no magnets.
 - SAE and metric colors.
 - Hex key sizes in the two yellow holders.
