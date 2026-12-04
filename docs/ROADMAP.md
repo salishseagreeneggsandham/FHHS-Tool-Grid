@@ -89,6 +89,7 @@ Each phase has a deliverable and a "done when" test.
 ### Phase 1: Baseplates
 - Drawer A (5 in drawer): an existing blue 19 x 9 baseplate is already installed and doesn't move. The test bins seat cleanly in it, so it stays.
 - Drawer B (top drawer): print tiles from `cad/cadquery/baseplate.py` (6 tiles plus 30 butterfly clips on the H2D, 8 tiles plus 36 clips on the X1C). Print the connector test in `stl/fit_test/` first. Lay the tiles in, measure the real gaps, then generate the filler strips.
+- Connector test result (Dec 4, 2026): PASSED on the H2D in Bambu PLA. The clips hold well, best with a drop of super glue. [If a glue-free press fit is wanted later, reduce CLIP_FIT in gridfinity.py from 0.15 to 0.10 mm.]
 - Tiles interlock with butterfly clips from underneath. The clips need a 2.4 mm skirt under the lite profile, so Drawer B's plate is 7.05 mm tall instead of 4.65 mm.
 - Done when: both drawers have a full baseplate that doesn't shift when the drawer slams.
 
