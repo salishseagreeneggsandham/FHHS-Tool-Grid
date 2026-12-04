@@ -1,0 +1,72 @@
+{
+  "drawer_mm": [
+    806.0,
+    406.0
+  ],
+  "grid_cells": [
+    19,
+    9
+  ],
+  "columns": [
+    7,
+    6,
+    6
+  ],
+  "rows": [
+    5,
+    4
+  ],
+  "side_gap_each_mm": 3.0,
+  "back_gap_mm": 26.0,
+  "printer": "h2d",
+  "parts": [
+    {
+      "file": "baseplate_7x5.stl",
+      "qty": 1,
+      "size_mm": [
+        294.0,
+        210.0
+      ]
+    },
+    {
+      "file": "baseplate_7x4.stl",
+      "qty": 1,
+      "size_mm": [
+        294.0,
+        168.0
+      ]
+    },
+    {
+      "file": "baseplate_6x5.stl",
+      "qty": 2,
+      "size_mm": [
+        252.0,
+        210.0
+      ]
+    },
+    {
+      "file": "baseplate_6x4.stl",
+      "qty": 2,
+      "size_mm": [
+        252.0,
+        168.0
+      ]
+    },
+    {
+      "file": "spacer_side_189x3.0.stl",
+      "qty": 4,
+      "size_mm": [
+        189.0,
+        3.0
+      ]
+    },
+    {
+      "file": "spacer_back_268x26.0.stl",
+      "qty": 3,
+      "size_mm": [
+        268.0,
+        26.0
+      ]
+    }
+  ]
+}
