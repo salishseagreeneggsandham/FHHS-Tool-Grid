@@ -85,9 +85,10 @@ Each phase has a deliverable and a "done when" test.
 - Print a fit test: a 2 x 2 baseplate and a 1 x 1 bin on each printer. Save the working settings in `print-profiles/`.
 - Done when: the measurement table is complete and the fit test seats with no rocking on both printers.
 
-### Phase 1: Baseplate for Drawer A
-- CadQuery script: drawer size in, bed-sized tiles plus edge spacers out.
-- Done when: Drawer A has a full baseplate that does not shift when the drawer slams.
+### Phase 1: Baseplates
+- Drawer A (5 in drawer): an existing blue 19 x 9 baseplate is already installed and doesn't move. Keep it if the Phase 0 test bins seat cleanly in it; otherwise replace it with generated tiles.
+- Drawer B (top drawer): print tiles from `cad/cadquery/baseplate.py` (6 tiles on the H2D, 8 on the X1C). Lay the tiles in, measure the real gaps, then generate the filler strips.
+- Done when: both drawers have a full baseplate that doesn't shift when the drawer slams.
 
 ### Phase 2: Pilot module, S-14 (1/4 in shallow sockets)
 - Build the socket-post script. It gets reused for every standing socket.
@@ -124,7 +125,7 @@ Each phase has a deliverable and a "done when" test.
 ## 7. Open questions
 - Which green drawers are A and B.
 - Is the blue top chest part of v1?
-- One photo shows a blue printed grid already in a green drawer. Is that an existing Gridfinity baseplate to reuse or match?
+- Do the Phase 0 test bins seat cleanly in the existing blue baseplate?
 - Magnets or no magnets.
 - SAE and metric colors.
 - Hex key sizes in the two yellow holders.
