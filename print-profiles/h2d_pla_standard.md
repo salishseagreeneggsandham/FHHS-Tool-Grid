@@ -7,9 +7,9 @@ Status: passed the Phase 0 fit test on Dec 4, 2026. The 1 x 1 and 2 x 1 test bin
 | Printer | Bambu H2D |
 | Slicer | Bambu Studio |
 | Process preset | Bambu Studio standard preset for the H2D, unchanged [record preset name and layer height] |
-| Filament | PLA [record brand and color] |
+| Filament | Bambu PLA [record color] |
 | Changes from preset | None |
 
 ## Notes
-- The project README plans SUNLU PETG. PETG shrinks and strings differently from PLA, so reprint the fit test in PETG before switching material.
+- v1 uses Bambu PLA (decided Dec 4, 2026). If you switch to PETG later, reprint the fit test first, because PETG shrinks differently.
 - X1C has not been tested yet.

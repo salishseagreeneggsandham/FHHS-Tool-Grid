@@ -47,7 +47,7 @@ Designed for
 
 Material
 
-SUNLU PETG
+Bambu PLA (v1)
 
 ## License
 

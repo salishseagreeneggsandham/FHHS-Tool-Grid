@@ -9,7 +9,7 @@ Anything in [brackets] is unverified and needs a measurement or a decision.
 ### In scope for v1
 - Organize the full DEWALT DWMT72165 Mechanics Tool Set (204 pieces) in Gridfinity drawer inserts.
 - A parametric CadQuery script for each module type, so sizes can change without redrawing.
-- Print files (STL, 3MF, STEP) and tested print profiles for the Bambu X1C and H2D in SUNLU PETG.
+- Print files (STL, 3MF, STEP) and tested print profiles for the Bambu X1C and H2D in Bambu PLA (decided Dec 4, 2026).
 - Size labels on everything, with SAE and metric visually separated.
 
 ### Out of scope for v1 (later)
