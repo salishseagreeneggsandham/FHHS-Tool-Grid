@@ -25,7 +25,7 @@ The green cabinet is the Kobalt 5-Drawer Mobile Cabinet (box label: 36 in W x 18
 | Drawer | Inside width | Inside depth | Clear height (floor to whatever is above) |
 |---|---|---|---|
 | Green, top drawer | about 31.75 to 32 in | about 16 in | about 2.9 in (73 mm) to the cabinet's top frame |
-| Green, 5 in drawers | same | same | [measure] |
+| Green, 5 in drawers | same | same | about 5.25 to 5.5 in (133 to 140 mm) to the drawer above [verify with a straightedge] |
 | Green, bottom deep drawer | same | same | about 10 in [verify] |
 | Blue top chest drawer | about 14.5 to 15 in | about 13 to 15.5 in [photos unclear] | rim about 3 in, clear height [measure] |
 
@@ -36,7 +36,7 @@ The green cabinet is the Kobalt 5-Drawer Mobile Cabinet (box label: 36 in W x 18
 ### Height decides the layout
 The stack is baseplate (about 5 mm) + holder floor (about 3 to 5 mm) + tool, plus a few mm of clearance.
 - Top drawer (73 mm): shallow sockets and 1/4 in deep sockets can stand. 3/8 and 1/2 in deep sockets [about 63 and 76 mm long, verify with calipers] must lie flat.
-- A 5 in drawer (if the clear height is about 4.5 in or 114 mm): every socket in the kit can stand upright, which roughly halves the socket footprint.
+- A 5 in drawer (about 133 mm clear): every socket in the kit can stand upright, including 1/2 in deeps, which roughly halves the socket footprint.
 
 ## 3. Kit inventory mapped to modules
 
@@ -60,10 +60,9 @@ Counts are from DEWALT's published contents. Footprints are rough estimates in g
 | | Total | 204 | | about 207 |
 
 ### Drawer plan
-The table above assumes deep and bit sockets lie flat (about 207 units), which is more than one 19 x 9 drawer holds (171 units). Recommended plan, pending the 5 in drawer measurement:
+The table above assumes deep and bit sockets lie flat (about 207 units), which is more than one 19 x 9 drawer holds (171 units). Recommended plan, now that the 5 in drawers measure about 133 mm clear:
 - Drawer A, sockets, in a 5 in drawer with every socket standing: about 84 units (S-14 9, D-14 8, S-38 13, D-38 13, B-38 8, SP-38 4, S-12 14, D-12 15). About half the drawer stays free for future sockets.
 - Drawer B, drivers and hand tools, in the top drawer (73 mm clear is plenty for flat tools): ratchets, extensions, adapters, wrenches and hex keys, about 80 units.
-- Fallback if the 5 in drawers are too short: sockets in the top drawer with deep sockets lying flat (about 128 units).
 - [Confirm which physical drawers are A and B.]
 
 ## 4. Design standards (lock these in Phase 0)
@@ -123,7 +122,6 @@ Each phase has a deliverable and a "done when" test.
 3. Write the baseplate tile script for Drawer A (Phase 1).
 
 ## 7. Open questions
-- Clear height of the green 5 in drawers (floor to the underside of the drawer above). This decides whether sockets stand.
 - Which green drawers are A and B.
 - Is the blue top chest part of v1?
 - One photo shows a blue printed grid already in a green drawer. Is that an existing Gridfinity baseplate to reuse or match?
