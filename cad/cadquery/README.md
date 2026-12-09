@@ -35,3 +35,22 @@ This gives a 19 x 9 grid, a 3 mm strip on each side and a 26 mm strip along the 
 | X1C | 8 tiles (columns 5, 5, 5, 4; rows 5, 4) + 36 clips |
 
 The H2D tile limit assumes about 300 mm of usable bed [verify H2D print area].
+
+## Assembling Drawer B (H2D layout)
+
+![Drawer B layout](../../docs/drawer_b_layout.png)
+
+Tiles are named by position: `r1` is the front row, `c1` is the left column, seen from above with the drawer handle toward you. The clip pockets are on the underside, half in each tile, at every grid line along a joint. Corners where four tiles meet have no clip.
+
+Build it in place, front row first, working left to right:
+
+1. Turn `tile_r1c1` face down. Put a small drop of super glue in each pocket along its right and back edges and press a clip in. Half of each clip sticks out past the edge.
+2. Turn it face up and set it in the front-left corner of the drawer. The clips that stick out rest flat on the mat.
+3. Glue clips into the right and back edges of `tile_r1c2` the same way. Then lower it straight down next to `r1c1`, so the clips sticking out of `r1c1` slide up into its left-edge pockets. Press along the joint until the two tiles are flush.
+4. Do the same with `tile_r1c3`. It only needs clips on its back edge.
+5. Back row: glue clips into the right edge of `tile_r2c1` and `tile_r2c2`, then lower each back-row tile straight down so it picks up the clips from the tile in front and the tile to its left. `tile_r2c3` needs no clips of its own.
+6. Measure the gaps at the left, right and back, then generate and fit the filler strips.
+
+If you glue each clip into only one tile, the neighbor presses on without glue. The grid stays stiff, and you can still lift out a single tile later. Glue both halves only if you want one permanent sheet.
+
+If you assemble the whole sheet face down on a bench instead, remember it is mirrored: face down, `r1c1` goes at the front-right.
