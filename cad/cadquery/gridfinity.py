@@ -140,6 +140,24 @@ def spacer(length, width, height=BP_H):
     return cq.Workplane("XY").box(length, width, height, centered=False)
 
 
+def platform(nx, ny, top):
+    """Solid bin with standard feet and a flat top at height `top` (mm).
+
+    Used as the base for tool holders (socket posts, cradles) that sit on top.
+    """
+    w, d = nx * GRID - BIN_CLEAR, ny * GRID - BIN_CLEAR
+    body = (
+        cq.Workplane("XY", origin=(nx * GRID / 2, ny * GRID / 2, FOOT_H))
+        .sketch().rect(w, d).vertices().fillet(3.75).finalize()
+        .extrude(top - FOOT_H)
+    )
+    feet = [
+        bin_foot().translate(cq.Vector((i + 0.5) * GRID, (j + 0.5) * GRID, 0))
+        for i in range(nx) for j in range(ny)
+    ]
+    return body.union(cq.Workplane("XY").add(feet).combine())
+
+
 def simple_bin(nx, ny, units, wall=1.2, floor=1.0):
     """Hollow bin used for fit tests. Height = units x 7 mm, no stacking lip."""
     height = units * HEIGHT_UNIT

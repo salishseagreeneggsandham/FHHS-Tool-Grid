@@ -91,10 +91,19 @@ Each phase has a deliverable and a "done when" test.
 - Drawer B (top drawer): print tiles from `cad/cadquery/baseplate.py` (6 tiles plus 30 butterfly clips on the H2D, 8 tiles plus 36 clips on the X1C). Print the connector test in `stl/fit_test/` first. Lay the tiles in, measure the real gaps, then generate the filler strips.
 - Connector test result (Dec 4, 2026): PASSED on the H2D in Bambu PLA. The clips hold well, best with a drop of super glue. [If a glue-free press fit is wanted later, reduce CLIP_FIT in gridfinity.py from 0.15 to 0.10 mm.]
 - Tiles interlock with butterfly clips from underneath. The clips need a 2.4 mm skirt under the lite profile, so Drawer B's plate is 7.05 mm tall instead of 4.65 mm.
+- Status (Dec 10, 2026): baseplates are in both drawers. Still to do: measure the left, right and back gaps in Drawer B and generate the filler strips.
 - Done when: both drawers have a full baseplate that doesn't shift when the drawer slams.
 
 ### Phase 2: Pilot module, S-14 (1/4 in shallow sockets)
-- Build the socket-post script. It gets reused for every standing socket.
+- Started Dec 10, 2026. Script: `cad/cadquery/socket_holder.py`. It gets reused for every standing socket (S-38 and S-12 too).
+- S-14 sizes (from DEWALT's contents list): SAE 5/32, 3/16, 7/32, 1/4, 9/32, 5/16, 11/32, 3/8, 7/16, 1/2, 9/16 in; metric 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 mm.
+- Design: one bin per system (SAE and metric), so each can be its own color. Square drive posts on a flat Gridfinity platform, a shallow ring around each socket's footprint (an empty spot is easy to see), and a raised size label in front of each post. Labels are a separate part for two-color printing. The script picks the row count that gives the smallest bin.
+- Steps:
+  1. Print the post fit coupon (`stl/fit_test/fit_post_14in_*.stl`). Find the post that holds a socket with light force and keeps it on upside down. Its number is the `--post-fit` value. Also check that a socket seats fully on the 6 mm post (if it bottoms out, lower `--post-h`).
+  2. Caliper all 22 sockets into `reference/sockets.csv`: outside diameter at the drive end (`od_drive_mm`), at the nut end if it's wider (`od_nut_mm`), and overall length (`length_mm`).
+  3. Generate: `python socket_holder.py --module S-14 --post-fit [value] --out ../../stl/s14_quarter_shallow`
+  4. Print the SAE bin, test, adjust, then print the metric bin.
+- Layout check with test ODs of 12 to 20 mm: each system fits a 2 x 2 bin in 3 rows (8 units total). Real numbers decide the final size.
 - Done when: all 22 sockets press on and pull off cleanly, labels are readable, and it clears the drawer above.
 
 ### Phase 3: Socket rollout
@@ -121,8 +130,9 @@ Each phase has a deliverable and a "done when" test.
 - Good student jobs: measuring sockets, fit testing, labeling and photo documentation.
 
 ## 6. Starting point
-1. Print the Drawer B tiles (`stl/baseplate_kobalt_5drawer/`).
-2. Caliper the 22 sockets in the 1/4 in shallow set (drive-end outside diameter and overall length) for the Phase 2 pilot.
+1. Done: Drawer B tiles printed and installed (Dec 10).
+2. Print the post fit coupon (`stl/fit_test/fit_post_14in_*.stl`).
+3. Caliper the 22 sockets in the 1/4 in shallow set into `reference/sockets.csv` for the Phase 2 pilot.
 
 ## 7. Open questions
 - Which green drawers are A and B.
