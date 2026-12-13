@@ -24,7 +24,7 @@ The green cabinet is the Kobalt 5-Drawer Mobile Cabinet (box label: 36 in W x 18
 
 | Drawer | Inside width | Inside depth | Clear height (floor to whatever is above) |
 |---|---|---|---|
-| Green, top drawer | about 31.75 to 32 in | about 16 in | about 2.9 in (73 mm) to the cabinet's top frame |
+| Green, top two drawers | about 31.75 to 32 in | about 16 in | top drawer about 2.9 in (73 mm) to the cabinet's top frame; second drawer also shallow [measure] |
 | Green, 5 in drawers | same | same | about 5.25 to 5.5 in (133 to 140 mm) to the drawer above [verify with a straightedge] |
 | Green, bottom deep drawer | same | same | about 10 in [verify] |
 | Blue top chest drawer | about 14.5 to 15 in | about 13 to 15.5 in [photos unclear] | rim about 3 in, clear height [measure] |
@@ -61,16 +61,15 @@ Counts are from DEWALT's published contents. Footprints are rough estimates in g
 
 ### Drawer plan
 The table above assumes deep and bit sockets lie flat (about 207 units), which is more than one 19 x 9 drawer holds (171 units). Recommended plan, now that the 5 in drawers measure about 133 mm clear:
-- Drawer A, sockets, in a 5 in drawer with every socket standing: about 84 units (S-14 9, D-14 8, S-38 13, D-38 13, B-38 8, SP-38 4, S-12 14, D-12 15). About half the drawer stays free for future sockets.
-- Drawer B, drivers and hand tools, in the top drawer (73 mm clear is plenty for flat tools): ratchets, extensions, adapters, wrenches and hex keys, about 80 units.
-- [Confirm which physical drawers are A and B.]
+- Drawer A, sockets, in a middle 5 in drawer with every socket standing (decided Dec 12, 2026; Sam test-fit the black tiled plate there): about 84 units (S-14 9, D-14 8, S-38 13, D-38 13, B-38 8, SP-38 4, S-12 14, D-12 15). About half the drawer stays free for future sockets.
+- Drawer B, drivers and hand tools: ratchets, extensions, adapters, wrenches and hex keys, about 80 units, on the blue 19 x 9 lite baseplate. Flat tools fit in 73 mm, so this can be a top drawer or another middle drawer [decide which].
 
 ## 4. Design standards (lock these in Phase 0)
 - Gridfinity: 42 mm grid, 7 mm height units, standard baseplate profile.
 - Magnets: [yes or no]. Without magnets, the baseplate is thinner and cheaper.
 - Baseplate tiles sized to the bed. X1C bed is 256 mm (6 x 6 units max). H2D allows about 7 units [verify H2D single-nozzle print area].
-  - Drawer B on the H2D: columns 7 + 6 + 6, rows 5 + 4 = 6 tiles.
-  - Drawer B on the X1C: columns 5 + 5 + 5 + 4, rows 5 + 4 = 8 tiles.
+  - Tiled plate on the H2D: columns 7 + 6 + 6, rows 5 + 4 = 6 tiles.
+  - Tiled plate on the X1C: columns 5 + 5 + 5 + 4, rows 5 + 4 = 8 tiles.
 - Color code: [SAE color] and [metric color]. Stick with one PETG color for bodies and use a second color for labels, or color the whole module.
 - Labels: embossed or multicolor size text on every position.
 - Socket holders are sized from the drive square plus each socket's outside diameter, so the main measurement job is the outside diameter and length of each socket.
@@ -87,11 +86,11 @@ Each phase has a deliverable and a "done when" test.
 - Done when: the measurement table is complete and the fit test seats with no rocking on both printers.
 
 ### Phase 1: Baseplates
-- Drawer A (5 in drawer): an existing blue 19 x 9 baseplate is already installed and doesn't move. The test bins seat cleanly in it, so it stays.
-- Drawer B (top drawer): print tiles from `cad/cadquery/baseplate.py` (6 tiles plus 30 butterfly clips on the H2D, 8 tiles plus 36 clips on the X1C). Print the connector test in `stl/fit_test/` first. Lay the tiles in, measure the real gaps, then generate the filler strips.
+- Drawer A (sockets, middle 5 in drawer): the new tiled plate, printed in Bambu PLA, black. Print tiles from `cad/cadquery/baseplate.py` (6 tiles plus 30 butterfly clips on the H2D, 8 tiles plus 36 clips on the X1C). Print the connector test in `stl/fit_test/` first. Lay the tiles in, measure the real gaps, then generate the filler strips.
 - Connector test result (Dec 4, 2026): PASSED on the H2D in Bambu PLA. The clips hold well, best with a drop of super glue. [If a glue-free press fit is wanted later, reduce CLIP_FIT in gridfinity.py from 0.15 to 0.10 mm.]
-- Tiles interlock with butterfly clips from underneath. The clips need a 2.4 mm skirt under the lite profile, so Drawer B's plate is 7.05 mm tall instead of 4.65 mm.
-- Status (Dec 10, 2026): baseplates are in both drawers. Still to do: measure the left, right and back gaps in Drawer B and generate the filler strips.
+- Tiles interlock with butterfly clips from underneath. The clips need a 2.4 mm skirt under the lite profile, so the tiled plate is 7.05 mm tall instead of 4.65 mm. Socket holders sit 2.4 mm higher on it, which the clearance check in socket_holder.py already allows for.
+- Drawer B (hand tools): the existing blue 19 x 9 lite baseplate. The test bins seat cleanly in it. Move it to the hand-tool drawer once that's decided.
+- Status (Dec 12, 2026): the tiled plate is assembled and test-fit in a middle drawer; the full 19 x 9 grid fits. Still to do: slam test. If the plate slides, caliper the left, right and back gaps and generate filler strips; if not, no strips are needed.
 - Done when: both drawers have a full baseplate that doesn't shift when the drawer slams.
 
 ### Phase 2: Pilot module, S-14 (1/4 in shallow sockets)
@@ -112,7 +111,7 @@ Each phase has a deliverable and a "done when" test.
 - Done when: Drawer A holds all 146 sockets (including bit and spark plug sockets).
 
 ### Phase 4: Drawer B, drivers
-- Baseplate for Drawer B, then RAT, EXT and ADP trays (outline cutouts).
+- Blue baseplate into the hand-tool drawer, then RAT, EXT and ADP trays (outline cutouts).
 - Done when: ratchets, extensions and adapters each have a single home.
 
 ### Phase 5: Wrenches and hex keys, then finish
@@ -130,12 +129,12 @@ Each phase has a deliverable and a "done when" test.
 - Good student jobs: measuring sockets, fit testing, labeling and photo documentation.
 
 ## 6. Starting point
-1. Done: Drawer B tiles printed and installed (Dec 10).
+1. Done: tiled plate printed and test-fit in a middle drawer for sockets (Dec 12).
 2. Print the post fit coupon (`stl/fit_test/fit_post_14in_*.stl`).
 3. Caliper the 22 sockets in the 1/4 in shallow set into `reference/sockets.csv` for the Phase 2 pilot.
 
 ## 7. Open questions
-- Which green drawers are A and B.
+- Which drawer holds the hand tools (Drawer B): a top drawer or another middle drawer.
 - Is the blue top chest part of v1?
 - Magnets or no magnets.
 - SAE and metric colors.

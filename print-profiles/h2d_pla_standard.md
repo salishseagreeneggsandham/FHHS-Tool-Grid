@@ -7,7 +7,7 @@ Status: passed the Phase 0 fit test on Dec 4, 2026. The 1 x 1 and 2 x 1 test bin
 | Printer | Bambu H2D |
 | Slicer | Bambu Studio |
 | Process preset | Bambu Studio standard preset for the H2D, unchanged [record preset name and layer height] |
-| Filament | Bambu PLA [record color] |
+| Filament | Bambu PLA, black (tiled baseplate) |
 | Changes from preset | None |
 
 ## Notes

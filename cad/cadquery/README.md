@@ -28,7 +28,7 @@ Parametric generators for FHHS ToolGrid. All dimensions are in millimetres.
 
 - Lite tiles with a connector skirt (default). The standard Gridfinity profile sits on a 2.4 mm skirt that is solid under the walls and has a 4 mm ledge into each cell; the cell centres stay open to save filament. Bins rest on the ledge. Plate height is 7.05 mm.
 - Butterfly clips join neighbouring tiles from underneath. Each joint gets a clip at every grid line along it (30 clips for the H2D layout, 36 for the X1C). The plain lite profile is too thin at the tile edges to hold a clip, which is why the skirt is there.
-- `--no-connectors` gives plain 4.65 mm lite tiles with no skirt or clips, like the blue baseplate in Drawer A.
+- `--no-connectors` gives plain 4.65 mm lite tiles with no skirt or clips, like the blue baseplate.
 - Tiles are named by position: `tile_r1c1` is front-left (row 1 is the front of the drawer).
 - Tiles are pure grid with no padding. Filler strips take up the gap to the drawer walls, so the grid can't slide.
 - A wrong drawer measurement only means reprinting a cheap strip. Best practice: print and place the tiles first, measure the real gaps with calipers, then generate the strips.
@@ -48,9 +48,9 @@ This gives a 19 x 9 grid, a 3 mm strip on each side and a 26 mm strip along the 
 
 The H2D tile limit assumes about 300 mm of usable bed [verify H2D print area].
 
-## Assembling Drawer B (H2D layout)
+## Assembling the tiled plate (H2D layout, now in Drawer A for sockets)
 
-![Drawer B layout](../../docs/drawer_b_layout.png)
+![Tiled plate layout](../../docs/drawer_b_layout.png)
 
 Tiles are named by position: `r1` is the front row, `c1` is the left column, seen from above with the drawer handle toward you. The clip pockets are on the underside, half in each tile, at every grid line along a joint. Corners where four tiles meet have no clip.
 
