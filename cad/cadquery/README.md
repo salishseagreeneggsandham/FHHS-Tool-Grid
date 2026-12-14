@@ -22,7 +22,7 @@ Parametric generators for FHHS ToolGrid. All dimensions are in millimetres.
 - The script stops if any socket in the module has no `od_drive_mm`. To preview the layout before measuring, add `--placeholder-od 20`; preview files go to a `PREVIEW` folder and are not the real module.
 - Spacing uses the larger of `od_drive_mm` and `od_nut_mm`, plus a 3 mm finger gap. `length_mm` is used for the drawer clearance check (`--clear-height`, default 133 mm for a 5 in drawer).
 - Two-color labels in Bambu Studio: load the body and labels STLs together and answer Yes to "load as a single object with multiple parts", then set the labels part to the second filament. For one color, leave both parts on the same filament.
-- Settings to verify: post height (6 mm default, must be shorter than the socket's drive recess) and post fit. The default `--post-fit` is -0.2 (posts 0.2 mm larger than nominal), tested on 1/4 in sockets in Bambu PLA on the H2D. Run the coupon again for 3/8 and 1/2 in drives or a new filament.
+- Settings to verify: post height (6 mm default; 1/4 in sockets seat fully on it, tested Dec 14, 2026) and post fit. The default `--post-fit` is -0.2 (posts 0.2 mm larger than nominal), tested on 1/4 in sockets in Bambu PLA on the H2D. Run the coupon again for 3/8 and 1/2 in drives or a new filament.
 
 ## Baseplate design choices
 
