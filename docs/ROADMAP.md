@@ -99,6 +99,7 @@ Each phase has a deliverable and a "done when" test.
 - Design: one bin per system (SAE and metric), so each can be its own color. Square drive posts on a flat Gridfinity platform, a shallow ring around each socket's footprint (an empty spot is easy to see), and a raised size label in front of each post. Labels are a separate part for two-color printing. The script picks the row count that gives the smallest bin.
 - Steps:
   1. Print the post fit coupon (`stl/fit_test/fit_post_14in_*.stl`). Find the post that holds a socket with light force and keeps it on upside down. Its number is the `--post-fit` value. Also check that a socket seats fully on the 6 mm post (if it bottoms out, lower `--post-h`).
+     - Result (Dec 14, 2026): every post from 0.0 to 0.4 was loose, small and large sockets alike. Next: the oversize coupon (`stl/fit_test/fit_post_14in_over_*.stl`, posts 6.45 to 6.85 mm, labeled -0.1 to -0.5). The label on the best post is the `--post-fit` value.
   2. Caliper all 22 sockets into `reference/sockets.csv`: outside diameter at the drive end (`od_drive_mm`), at the nut end if it's wider (`od_nut_mm`), and overall length (`length_mm`).
   3. Generate: `python socket_holder.py --module S-14 --post-fit [value] --out ../../stl/s14_quarter_shallow`
   4. Print the SAE bin, test, adjust, then print the metric bin.
