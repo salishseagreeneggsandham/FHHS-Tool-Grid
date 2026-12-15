@@ -7,7 +7,7 @@ easy to see), and a raised size label in front of it.
 
 Post spacing comes from each socket's outside diameter, so measure first:
 od_drive_mm and length_mm are required; od_nut_mm is optional (the larger of
-the two ODs is used).
+the two ODs is used). A system (SAE or metric) with any blank OD is skipped.
 
     python socket_holder.py --module S-14 --out ../../stl/s14_quarter_shallow
 
@@ -73,22 +73,16 @@ def read_sockets(path, module, placeholder_od=None):
         rows = [r for r in csv.DictReader(f) if r["module"].strip() == module]
     if not rows:
         raise SystemExit(f"No rows for module {module} in {path}")
-    missing = [r["size"] for r in rows if not r["od_drive_mm"].strip()]
-    if missing and placeholder_od is None:
-        raise SystemExit(
-            f"{len(missing)} sockets in {module} have no od_drive_mm yet: {', '.join(missing)}.\n"
-            "Fill in reference/sockets.csv, or use --placeholder-od to preview the layout."
-        )
     sockets = []
     for r in rows:
         ods = [float(v) for v in (r["od_drive_mm"], r["od_nut_mm"]) if v.strip()]
-        od = max(ods) if ods else placeholder_od
+        od = max(ods) if ods else None
         length = float(r["length_mm"]) if r["length_mm"].strip() else None
         sockets.append({
             "system": r["system"].strip(), "drive": r["drive"].strip(), "size": r["size"].strip(),
             "label": r["label"].strip() or r["size"].strip(), "od": od, "length": length,
         })
-    return sockets, bool(missing)
+    return sockets
 
 
 def _chunks(items, k):
@@ -197,16 +191,24 @@ def main():
     ap.add_argument("--step", action="store_true", help="also write STEP files")
     a = ap.parse_args()
 
-    sockets, preview = read_sockets(a.csv, a.module, a.placeholder_od)
-    out = a.out / "PREVIEW" if preview else a.out
-    out.mkdir(parents=True, exist_ok=True)
+    sockets = read_sockets(a.csv, a.module)
     max_nx = int(PRINTERS[a.printer] // gf.GRID)
-    if preview:
-        print(f"PREVIEW: blank ODs filled with {a.placeholder_od} mm. Do not print these as the real module.")
 
     systems = list(dict.fromkeys(s["system"] for s in sockets))
     for system in systems:
         group = [s for s in sockets if s["system"] == system]
+        missing = [s["size"] for s in group if s["od"] is None]
+        out = a.out
+        if missing:
+            if a.placeholder_od is None:
+                print(f"{a.module} {system}: skipped, no od_drive_mm yet for {', '.join(missing)}. "
+                      "Fill in reference/sockets.csv, or use --placeholder-od to preview.")
+                continue
+            for s in group:
+                s["od"] = s["od"] or a.placeholder_od
+            out = a.out / "PREVIEW"
+            print(f"{a.module} {system}: PREVIEW, blank ODs filled with {a.placeholder_od} mm. Do not print as the real module.")
+        out.mkdir(parents=True, exist_ok=True)
         body, labels, (nx, ny, k) = build(group, max_nx, a.rows, a.post_fit, a.post_h, a.rings)
         name = f"{a.module.lower().replace('-', '')}_{system.lower()}_{nx}x{ny}"
         for part, shape in (("body", body), ("labels", labels)):

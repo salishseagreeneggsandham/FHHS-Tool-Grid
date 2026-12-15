@@ -104,7 +104,8 @@ Each phase has a deliverable and a "done when" test.
   2. Caliper all 22 sockets into `reference/sockets.csv`: outside diameter at the drive end (`od_drive_mm`), at the nut end if it's wider (`od_nut_mm`), and overall length (`length_mm`).
   3. Generate: `python socket_holder.py --module S-14 --out ../../stl/s14_quarter_shallow` (post fit -0.2 is now the default)
   4. Print the SAE bin, test, adjust, then print the metric bin.
-- Layout check with test ODs of 12 to 20 mm: each system fits a 2 x 2 bin in 3 rows (8 units total). Real numbers decide the final size.
+- Measurements (Dec 15, 2026): SAE shallow sockets measured; the metric row on the sheet turned out to be the deep set (about 50 mm long), so S-14 metric is not measured yet. Shallow 7/16 was not found; its OD in the CSV is a stand-in from the deep 7/16. Deep sockets measured at the same time are in the CSV as D-14 (deep 8 and 10 mm not found; deep 11/32 at 19.9 mm needs a remeasure). Sizes on the sheet run about 12 mm at the drive end, so for small sockets the narrow end is the nut end.
+- S-14 SAE generated (Dec 15, 2026): `stl/s14_quarter_shallow/s14_sae_2x2_*`, 2 x 2 units, 3 rows (4, 4, 3), smallest sizes at the front. Tallest stack about 33 mm, well under the 133 mm drawer. Next: print and test it, then measure the metric shallow set.
 - Done when: all 22 sockets press on and pull off cleanly, labels are readable, and it clears the drawer above.
 
 ### Phase 3: Socket rollout
