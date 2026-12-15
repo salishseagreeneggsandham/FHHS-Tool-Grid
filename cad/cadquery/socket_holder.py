@@ -47,6 +47,8 @@ EDGE = 2.5          # margin from the bin edge to the nearest socket or label
 FONT = 5.0          # label text size
 LABEL_H = 0.6       # label height above the platform (3 layers at 0.2 mm)
 LABEL_GAP = 1.5     # space between a socket's edge and its label
+LABEL_STROKE = 0.15 # grow every letter outline by this much, mm. The font's "/" is only about 0.34 mm
+                    # wide, so it vanished at a 0.4 mm nozzle (Dec 15, 2026); this makes it about 0.65.
 RING_W = 0.8        # footprint ring width
 RING_D = 0.4        # footprint ring depth
 RING_CLEAR = 0.5    # ring sits this far outside the socket OD
@@ -60,8 +62,18 @@ def drive_post(drive, fit=POST_FIT, height=POST_H):
     return cq.Workplane("XY").add(gf._lofted(sections))
 
 
-def label_solid(text):
-    return cq.Workplane("XY").text(text, FONT, LABEL_H, kind="bold", halign="center", valign="center")
+def label_solid(text, stroke=LABEL_STROKE):
+    """Raised label, centred on the origin, with letter outlines grown by `stroke` so thin
+    strokes (like the slash in 7/16) are wide enough to print."""
+    t = cq.Workplane("XY").text(text, FONT, LABEL_H, kind="bold", halign="center", valign="center")
+    if stroke <= 0:
+        return t
+    solids = []
+    for f in t.faces("<Z").vals():
+        outer = f.outerWire().offset2D(stroke, "arc")[0]
+        inners = [w2 for w in f.innerWires() for w2 in w.offset2D(-stroke, "arc")]
+        solids.append(cq.Solid.extrudeLinear(cq.Face.makeFromWires(outer, inners), cq.Vector(0, 0, LABEL_H)))
+    return cq.Workplane("XY").add(solids).combine()
 
 
 def label_width(text):
