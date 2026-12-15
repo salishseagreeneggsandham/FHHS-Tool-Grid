@@ -62,6 +62,11 @@ Counts are from DEWALT's published contents. Footprints are rough estimates in g
 ### Drawer plan
 The table above assumes deep and bit sockets lie flat (about 207 units), which is more than one 19 x 9 drawer holds (171 units). Recommended plan, now that the 5 in drawers measure about 133 mm clear:
 - Drawer A, sockets, in a middle 5 in drawer with every socket standing (decided Dec 12, 2026; Sam test-fit the black tiled plate there): about 84 units (S-14 9, D-14 8, S-38 13, D-38 13, B-38 8, SP-38 4, S-12 14, D-12 15). About half the drawer stays free for future sockets.
+- Drawer A layout (agreed Dec 15, 2026; adjust as it gets used). The grid is 19 squares across and 9 deep, counted from the front-left corner:
+  - Left to right by drive: 1/4 in, then 3/8 in, then 1/2 in. Free space at the right end.
+  - Front to back within each drive: shallow SAE, shallow metric, deep SAE, deep metric. Short sockets in front, tall ones behind, so the deep sockets don't block the view.
+  - 1/4 in: columns 1 to 2. S-14 SAE (2 x 2) in rows 1 to 2, against the left wall and the front edge; S-14 metric (2 x 2) in rows 3 to 4; D-14 behind them (about rows 5 to 8, row 9 free).
+  - 3/8 in and 1/2 in: next columns to the right; widths set when those modules are designed [about 5 columns for 3/8 including bit and spark plug sockets, about 4 for 1/2].
 - Drawer B, drivers and hand tools: ratchets, extensions, adapters, wrenches and hex keys, about 80 units, on the blue 19 x 9 lite baseplate. Flat tools fit in 73 mm, so this can be a top drawer or another middle drawer [decide which].
 
 ## 4. Design standards (lock these in Phase 0)
