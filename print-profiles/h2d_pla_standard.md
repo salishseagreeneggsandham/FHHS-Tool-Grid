@@ -1,0 +1,16 @@
+# H2D, standard PLA (known good)
+
+Status: passed the Phase 0 fit test on Dec 4, 2026. The 1 x 1 and 2 x 1 test bins seated cleanly in the 2 x 2 test plate and in the existing blue baseplate.
+
+| Setting | Value |
+|---|---|
+| Printer | Bambu H2D |
+| Slicer | Bambu Studio |
+| Process preset | Bambu Studio standard preset for the H2D, unchanged [record preset name and layer height] |
+| Filament | Bambu PLA, black (tiled baseplate) |
+| Changes from preset | None |
+
+## Notes
+- v1 uses Bambu PLA (decided Dec 4, 2026). If you switch to PETG later, reprint the fit test first, because PETG shrinks differently.
+- 1/4 in socket drive posts: 6.55 mm square (`--post-fit -0.2`) gives the right press fit in Bambu PLA (Dec 14, 2026). Nominal 6.35 mm and smaller were loose.
+- X1C has not been tested yet.

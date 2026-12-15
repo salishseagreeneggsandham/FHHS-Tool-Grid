@@ -1,0 +1,124 @@
+{
+  "drawer_mm": [
+    806.0,
+    406.0
+  ],
+  "grid_cells": [
+    19,
+    9
+  ],
+  "columns": [
+    5,
+    5,
+    5,
+    4
+  ],
+  "rows": [
+    5,
+    4
+  ],
+  "side_gap_each_mm": 3.0,
+  "back_gap_mm": 26.0,
+  "printer": "x1c",
+  "connectors": true,
+  "plate_height_mm": 7.05,
+  "parts": [
+    {
+      "file": "tile_r1c1_5x5.stl",
+      "qty": 1,
+      "size_mm": [
+        210.0,
+        210.0,
+        7.05
+      ]
+    },
+    {
+      "file": "tile_r1c2_5x5.stl",
+      "qty": 1,
+      "size_mm": [
+        210.0,
+        210.0,
+        7.05
+      ]
+    },
+    {
+      "file": "tile_r1c3_5x5.stl",
+      "qty": 1,
+      "size_mm": [
+        210.0,
+        210.0,
+        7.05
+      ]
+    },
+    {
+      "file": "tile_r1c4_4x5.stl",
+      "qty": 1,
+      "size_mm": [
+        168.0,
+        210.0,
+        7.05
+      ]
+    },
+    {
+      "file": "tile_r2c1_5x4.stl",
+      "qty": 1,
+      "size_mm": [
+        210.0,
+        168.0,
+        7.05
+      ]
+    },
+    {
+      "file": "tile_r2c2_5x4.stl",
+      "qty": 1,
+      "size_mm": [
+        210.0,
+        168.0,
+        7.05
+      ]
+    },
+    {
+      "file": "tile_r2c3_5x4.stl",
+      "qty": 1,
+      "size_mm": [
+        210.0,
+        168.0,
+        7.05
+      ]
+    },
+    {
+      "file": "tile_r2c4_4x4.stl",
+      "qty": 1,
+      "size_mm": [
+        168.0,
+        168.0,
+        7.05
+      ]
+    },
+    {
+      "file": "clip_butterfly.stl",
+      "qty": 36,
+      "size_mm": [
+        20.0,
+        10.0,
+        1.5
+      ]
+    },
+    {
+      "file": "spacer_side_189x3.0.stl",
+      "qty": 4,
+      "size_mm": [
+        189.0,
+        3.0
+      ]
+    },
+    {
+      "file": "spacer_back_201x26.0.stl",
+      "qty": 4,
+      "size_mm": [
+        201.0,
+        26.0
+      ]
+    }
+  ]
+}
