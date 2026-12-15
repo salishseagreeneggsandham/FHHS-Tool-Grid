@@ -116,7 +116,9 @@ Each phase has a deliverable and a "done when" test.
 
 ### Phase 3: Socket rollout
 - D-14, then S-38, D-38, B-38 and SP-38, then S-12 and D-12.
-- Build the lying-flat cradle script during D-14 and reuse it for the rest.
+- No lying-flat cradle is needed in Drawer A: every socket stands on a post in the 5 in drawer. (A cradle may still be useful later for a shallow drawer.)
+- Each module gets its own branch off main and is merged once printed and tested.
+- D-14 (started Dec 15, 2026, branch `phase3/d14-quarter-deep`): `stl/d14_quarter_deep/d14_sae_2x2_*` (9 sockets) and `d14_metric_2x2_*` (11 sockets), each 2 x 2, 3 rows, generated with `--rows 3` so the SAE bin matches the 2 x 2 footprint in front of it (the smallest bin would have been 1 x 3). Tallest stack about 58 mm, plenty of room in the 133 mm drawer. Placement: D-14 SAE behind S-14 SAE (columns 1 to 2), D-14 metric behind S-14 metric (columns 3 to 4), rows 3 to 4. Same 1/4 in post as S-14. Test: deep sockets are twice as tall, so check they stay put when the drawer slams.
 - Done when: Drawer A holds all 146 sockets (including bit and spark plug sockets).
 
 ### Phase 4: Drawer B, drivers

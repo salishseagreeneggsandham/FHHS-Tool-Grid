@@ -38,7 +38,7 @@ Not tested yet:
 |---|---|
 | Baseplate, H2D tiles | Tested |
 | S-14: 1/4 in shallow SAE and metric | Printed, in use |
-| D-14: 1/4 in deep | Measured |
+| D-14: 1/4 in deep | Generated, ready to print |
 | 3/8 in sockets (shallow, deep, bit, spark plug) | Planned |
 | 1/2 in sockets (shallow, deep) | Planned |
 | Ratchets, extensions, adapters | Planned |
