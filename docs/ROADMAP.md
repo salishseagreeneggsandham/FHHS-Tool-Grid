@@ -95,7 +95,7 @@ Each phase has a deliverable and a "done when" test.
 - Connector test result (Dec 4, 2026): PASSED on the H2D in Bambu PLA. The clips hold well, best with a drop of super glue. [If a glue-free press fit is wanted later, reduce CLIP_FIT in gridfinity.py from 0.15 to 0.10 mm.]
 - Tiles interlock with butterfly clips from underneath. The clips need a 2.4 mm skirt under the lite profile, so the tiled plate is 7.05 mm tall instead of 4.65 mm. Socket holders sit 2.4 mm higher on it, which the clearance check in socket_holder.py already allows for.
 - Drawer B (hand tools): the existing blue 19 x 9 lite baseplate. The test bins seat cleanly in it. Move it to the hand-tool drawer once that's decided.
-- Status (Dec 12, 2026): the tiled plate is assembled and test-fit in a middle drawer; the full 19 x 9 grid fits. Still to do: slam test. If the plate slides, caliper the left, right and back gaps and generate filler strips; if not, no strips are needed.
+- Status (Dec 15, 2026): Phase 1 done. The tiled plate fills the full 19 x 9 grid and passed the slam test (doesn't slide), so no filler strips are needed. Sam is moving the plates so the black tiled plate sits under the sockets (Drawer A).
 - Done when: both drawers have a full baseplate that doesn't shift when the drawer slams.
 
 ### Phase 2: Pilot module, S-14 (1/4 in shallow sockets)
