@@ -121,6 +121,7 @@ Each phase has a deliverable and a "done when" test.
 - Each module gets its own branch off main and is merged once printed and tested.
 - D-14 (started Dec 15, 2026, branch `phase3/d14-quarter-deep`): `stl/d14_quarter_deep/d14_sae_2x2_*` (9 sockets) and `d14_metric_2x2_*` (11 sockets), each 2 x 2, 3 rows, generated with `--rows 3` so the SAE bin matches the 2 x 2 footprint in front of it (the smallest bin would have been 1 x 3). Tallest stack about 58 mm, plenty of room in the 133 mm drawer. Placement: D-14 SAE behind S-14 SAE (columns 1 to 2), D-14 metric behind S-14 metric (columns 3 to 4), rows 3 to 4. Same 1/4 in post as S-14. Test: deep sockets are twice as tall, so check they stay put when the drawer slams.
 - 3/8 in prep (Dec 16, 2026): oversize post fit coupon `stl/fit_test/fit_post_38in_over_*` (posts 9.62 to 10.03 mm, labeled -0.1 to -0.5), and a 3-page measuring sheet from `scripts/measuring_sheet.py` for all 64 3/8 in sockets (S-38 22, D-38 22, B-38 17 hex and Torx bits, SP-38 3). Sizes are from DEWALT's contents list and are in `reference/sockets.csv` with blank measurements. First step: sort the loose 3/8 and 1/2 in sockets out of the grey bins, DEWALT kit only.
+- 3/8 in post fit (Dec 16, 2026): -0.2 (9.73 mm posts) was the best fit, the same as 1/4 in, so the script's default already covers 3/8 in. Next: measurements.
 - Done when: Drawer A holds all 146 sockets (including bit and spark plug sockets).
 
 ### Phase 4: Drawer B, drivers

@@ -36,7 +36,8 @@ REPO = Path(__file__).resolve().parents[2]
 DRIVES = {"1/4": 6.35, "3/8": 9.525, "1/2": 12.7}
 
 POST_FIT = -0.2     # post undersize vs nominal drive, mm; negative = larger. -0.2 (6.55 mm for 1/4 in)
-                    # tested best on the oversize coupon, Bambu PLA on the H2D, Dec 14, 2026. Retest for 3/8 and 1/2 in.
+                    # tested best on the oversize coupon, Bambu PLA on the H2D, Dec 14, 2026. 3/8 in also
+                    # tested best at -0.2 (9.73 mm), Dec 16, 2026. Retest for 1/2 in.
 POST_H = 6.0        # post height above the platform [verify: must be shorter than the socket's drive recess]
 POST_R = 0.5        # vertical corner radius; drive squares have relieved corners
 POST_CHAMFER = 0.8  # lead-in at the top of the post

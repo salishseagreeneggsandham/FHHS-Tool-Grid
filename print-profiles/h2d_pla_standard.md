@@ -13,4 +13,5 @@ Status: passed the Phase 0 fit test on Dec 4, 2026. The 1 x 1 and 2 x 1 test bin
 ## Notes
 - v1 uses Bambu PLA (decided Dec 4, 2026). If you switch to PETG later, reprint the fit test first, because PETG shrinks differently.
 - 1/4 in socket drive posts: 6.55 mm square (`--post-fit -0.2`) gives the right press fit in Bambu PLA (Dec 14, 2026). Nominal 6.35 mm and smaller were loose.
+- 3/8 in socket drive posts: 9.73 mm square (`--post-fit -0.2`) was the best fit on the oversize coupon (Dec 16, 2026). Same setting as 1/4 in, so the default covers both. 1/2 in not tested yet.
 - X1C has not been tested yet.
