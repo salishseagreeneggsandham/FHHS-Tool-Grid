@@ -8,12 +8,13 @@ Anything in [brackets] is unverified and needs a measurement or a decision.
 
 ### In scope for v1
 - Organize the full DEWALT DWMT72165 Mechanics Tool Set (204 pieces) in Gridfinity drawer inserts.
+- One kit goes into the cabinet. The school has a second DWMT72165 that stays in its case in reserve (decided Dec 16, 2026): a complete reference set to check sizes against, and a source of replacements.
 - A parametric CadQuery script for each module type, so sizes can change without redrawing.
 - Print files (STL, 3MF, STEP) and tested print profiles for the Bambu X1C and H2D in Bambu PLA (decided Dec 4, 2026).
 - Size labels on everything, with SAE and metric visually separated.
 
 ### Out of scope for v1 (later)
-- Specialty tools and other kits.
+- Specialty tools and other kits. After the DEWALT kit is done, Phase 5b covers the loose older tools on the cart (decided Dec 16, 2026).
 - Student build process and curriculum materials (Phase 7).
 
 ## 2. Drawer measurements
@@ -119,6 +120,7 @@ Each phase has a deliverable and a "done when" test.
 - No lying-flat cradle is needed in Drawer A: every socket stands on a post in the 5 in drawer. (A cradle may still be useful later for a shallow drawer.)
 - Each module gets its own branch off main and is merged once printed and tested.
 - D-14 (started Dec 15, 2026, branch `phase3/d14-quarter-deep`): `stl/d14_quarter_deep/d14_sae_2x2_*` (9 sockets) and `d14_metric_2x2_*` (11 sockets), each 2 x 2, 3 rows, generated with `--rows 3` so the SAE bin matches the 2 x 2 footprint in front of it (the smallest bin would have been 1 x 3). Tallest stack about 58 mm, plenty of room in the 133 mm drawer. Placement: D-14 SAE behind S-14 SAE (columns 1 to 2), D-14 metric behind S-14 metric (columns 3 to 4), rows 3 to 4. Same 1/4 in post as S-14. Test: deep sockets are twice as tall, so check they stay put when the drawer slams.
+- 3/8 in prep (Dec 16, 2026): oversize post fit coupon `stl/fit_test/fit_post_38in_over_*` (posts 9.62 to 10.03 mm, labeled -0.1 to -0.5), and a 3-page measuring sheet from `scripts/measuring_sheet.py` for all 64 3/8 in sockets (S-38 22, D-38 22, B-38 17 hex and Torx bits, SP-38 3). Sizes are from DEWALT's contents list and are in `reference/sockets.csv` with blank measurements. First step: sort the loose 3/8 and 1/2 in sockets out of the grey bins, DEWALT kit only.
 - Done when: Drawer A holds all 146 sockets (including bit and spark plug sockets).
 
 ### Phase 4: Drawer B, drivers
@@ -129,6 +131,12 @@ Each phase has a deliverable and a "done when" test.
 - WR rack and HEX holder bin.
 - Final labels and color pass.
 - Done when: all 204 pieces have a labeled home and an empty spot shows what's missing.
+
+### Phase 5b: Loose older tools on the cart (after the kit)
+- The Dec 16, 2026 photos show the whole cart: the green Kobalt 5-drawer cabinet with a blue Kobalt 6-drawer chest on top (35.6 x 17.7 x 24 in).
+- Not organized yet: mixed-brand loose sockets (Craftsman and others), loose ratchets, extensions, U-joints and adapters, snips and pliers, hammers, and hex key sets (Eklind, Bondhus, DEWALT).
+- Already organized and lower priority: GearWrench ratcheting wrenches on racks, GearWrench screwdriver trays, the wrench racks on the chest lid.
+- Needs first: blue chest drawer measurements (inside width, depth and clear height).
 
 ### Phase 6: v1.0 release
 - READMEs for each module, exported STL, 3MF and STEP files, print time and filament per module, and photos.

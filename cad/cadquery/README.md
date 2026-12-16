@@ -16,6 +16,10 @@ Parametric generators for FHHS ToolGrid. All dimensions are in millimetres.
 
 ## Socket holders
 
+Measuring sheet for any modules in the CSV (needs reportlab):
+
+    python ../../scripts/measuring_sheet.py --modules S-38 D-38 B-38 SP-38 --title "3/8 in Sockets" --out sheet.pdf
+
     python post_fit_coupon.py --drive 1/4 --out ../../stl/fit_test
     python socket_holder.py --module S-14 --out ../../stl/s14_quarter_shallow
 
