@@ -82,8 +82,8 @@ The table above assumes deep and bit sockets lie flat (about 207 units), which i
 
 ## Print workflow (decided Dec 17, 2026)
 - The X1C is the main printer. Bins are designed to fit it (5 x 5 grid squares at most), and the H2D takes anything bigger.
-- `scripts/plate_pack.py` packs a set of finished bins onto as few X1C plates as possible, rotating bins when that helps, and sends bins too big for the X1C to H2D plates. For each plate it writes a bodies STL and a labels STL, already arranged, plus a `plates.md` list.
-- In Bambu Studio: load a plate's two files together, Yes to one object with multiple parts, labels part on the second filament. Don't re-arrange.
+- `scripts/plate_pack.py` packs a set of finished bins onto as few X1C plates as possible, rotating bins when that helps, and sends bins too big for the X1C to H2D plates. For each plate it writes the bodies split by color group (SAE, metric, mixed) and a labels STL, already arranged, plus a `plates.md` list, so SAE and metric bins on the same plate can still print in their own colors.
+- In Bambu Studio: load all of a plate's files together, Yes to one object with multiple parts, then set each part's filament (SAE white/silver, metric blue, labels orange, mixed your choice). Needs an AMS (or several filaments loaded) on the X1C. Don't re-arrange.
 - 3/8 in set (Dec 17, 2026): `stl/plates/three_eighths/`, 2 X1C plates for all six 3/8 in bins.
 - The post fit (-0.2) was tested on the H2D. Print one small fit coupon on the X1C before the first full plate to confirm it holds there too.
 

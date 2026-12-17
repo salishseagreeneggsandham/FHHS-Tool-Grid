@@ -4,10 +4,14 @@ Give it the bins' body STLs (or folders of them). Each body's matching labels
 STL (same name, _labels instead of _body) moves with it. Bins can be rotated
 90 degrees to fit. Any bin too big for the X1C goes on H2D plates.
 
-For each plate it writes two files, already arranged:
-    <printer>_plate<N>_bodies.stl   and   <printer>_plate<N>_labels.stl
-In Bambu Studio, load both files together and answer Yes to "load as a single
-object with multiple parts", then give the labels part the second filament.
+For each plate it writes the bodies split by color group, plus the labels,
+all already arranged:
+    <printer>_plate<N>_bodies_sae.stl      SAE bins (and spark plug)
+    <printer>_plate<N>_bodies_metric.stl   metric bins
+    <printer>_plate<N>_bodies_mixed.stl    bins that are neither (e.g. combined bits)
+    <printer>_plate<N>_labels.stl
+In Bambu Studio, load all of a plate's files together and answer Yes to "load
+as a single object with multiple parts", then set each part's filament.
 Don't re-arrange; the bins are already placed. A plates.md lists what's on each plate.
 
     python scripts/plate_pack.py stl/s38_threeeighths_shallow stl/d38_threeeighths_deep \\
@@ -109,6 +113,15 @@ def pack(items, printer):
     return plates
 
 
+def color_group(name):
+    n = name.lower()
+    if "_sae" in n or "spark" in n:
+        return "sae"
+    if "_metric" in n:
+        return "metric"
+    return "mixed"
+
+
 def place_mesh(m, it, x, y, rot):
     m = m.copy()
     m.apply_translation([-it["lo"][0], -it["lo"][1], 0])
@@ -134,21 +147,25 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     for old in a.out.glob("*_plate*_*.stl"):
         old.unlink()
-    lines = [f"# Plates for {a.out.name}", "", "Load each plate's bodies and labels files together in Bambu Studio "
-             "(Yes to one object with multiple parts), then set the labels part to the second filament.", ""]
+    lines = [f"# Plates for {a.out.name}", "", "Load all of a plate's files together in Bambu Studio (Yes to one object "
+             "with multiple parts), then set each part's filament: bodies_sae, bodies_metric, bodies_mixed, labels.", ""]
     for printer, group in groups:
         if not group:
             continue
         for n, pl in enumerate(pack(group, printer), 1):
             tag = f"{printer}_plate{n}"
-            body = trimesh.util.concatenate([place_mesh(it["body"], it, x, y, r) for it, x, y, r in pl.items])
-            body.export(a.out / f"{tag}_bodies.stl")
+            placed = [(color_group(it["name"]), place_mesh(it["body"], it, x, y, r)) for it, x, y, r in pl.items]
+            for grp in ("sae", "metric", "mixed"):
+                meshes = [m for g, m in placed if g == grp]
+                if meshes:
+                    trimesh.util.concatenate(meshes).export(a.out / f"{tag}_bodies_{grp}.stl")
+            body = trimesh.util.concatenate([m for _, m in placed])
             labs = [place_mesh(it["labels"], it, x, y, r) for it, x, y, r in pl.items if it["labels"] is not None]
             if labs:
                 trimesh.util.concatenate(labs).export(a.out / f"{tag}_labels.stl")
             lo, hi = body.bounds
             used = sum(it["w"] * it["h"] for it, *_ in pl.items) / (BEDS[printer][0] * BEDS[printer][1])
-            names = ", ".join(f"{it['name']}{' (rotated)' if r else ''}" for it, x, y, r in pl.items)
+            names = ", ".join(f"{it['name']} [{color_group(it['name'])}]{' (rotated)' if r else ''}" for it, x, y, r in pl.items)
             lines.append(f"- **{tag}** ({printer.upper()}, {hi[0] - lo[0]:.0f} x {hi[1] - lo[1]:.0f} mm, {used:.0%} of the bed): {names}")
             print(lines[-1])
     (a.out / "plates.md").write_text("\n".join(lines) + "\n")
