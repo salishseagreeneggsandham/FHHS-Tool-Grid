@@ -4,8 +4,12 @@ Give it the bins' body STLs (or folders of them). Each body's matching labels
 STL (same name, _labels instead of _body) moves with it. Bins can be rotated
 90 degrees to fit. Any bin too big for the X1C goes on H2D plates.
 
-For each plate it writes the bodies split by color group, plus the labels,
-all already arranged:
+Bambu Studio centers an imported object on the plate, so each plate's layout
+is kept small enough that, once centered, it stays clear of the printer's
+excluded corner (X1C: 18 x 28 mm front left, where the filament cutter is).
+
+Each plate gets its own folder. Load ONE folder at a time. In it, the bodies
+are split by color group, plus the labels, all already arranged:
     <printer>_plate<N>_bodies_sae.stl      SAE bins (and spark plug)
     <printer>_plate<N>_bodies_metric.stl   metric bins
     <printer>_plate<N>_bodies_mixed.stl    bins that are neither (e.g. combined bits)
@@ -25,13 +29,28 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
-# Printable area per plate, mm, minus a small margin at each edge.
+# Printable area per plate, mm.
 BEDS = {
     "x1c": (256, 256),   # Bambu X1C
     "h2d": (300, 320),   # Bambu H2D, area both nozzles can reach [verify for your setup]
 }
-MARGIN = 1.0   # each edge
-GAP = 2.0      # between bins
+# Excluded corner (width, depth) at the front left, mm. X1C: filament cutter area, 18 x 28.
+EXCLUDE = {"x1c": (18, 28), "h2d": (0, 0)}   # H2D [verify in Bambu Studio]
+MARGIN = 1.0      # each bed edge
+CLEAR = 4.0       # extra clearance from the excluded corner
+GAP = 2.0         # between bins
+
+
+def containers(printer):
+    """Layout sizes that stay clear of the excluded corner once Bambu Studio centers them."""
+    bw, bh = BEDS[printer]
+    ex, ey = EXCLUDE[printer]
+    full = (bw - 2 * MARGIN, bh - 2 * MARGIN)
+    if ex == 0 and ey == 0:
+        return [full]
+    narrow = (min(full[0], bw - 2 * (ex + CLEAR)), full[1])   # clear the corner in X
+    short = (full[0], min(full[1], bh - 2 * (ey + CLEAR)))    # clear the corner in Y
+    return [narrow, short]
 
 
 class Plate:
@@ -99,18 +118,27 @@ def collect(paths):
 
 
 def pack(items, printer):
-    bw, bh = BEDS[printer]
-    plates = []
-    for it in sorted(items, key=lambda i: -i["w"] * i["h"]):
-        for pl in plates:
-            if pl.place(it, it["w"], it["h"]):
-                break
-        else:
-            pl = Plate(bw - 2 * MARGIN + GAP, bh - 2 * MARGIN + GAP)
-            if not pl.place(it, it["w"], it["h"]):
-                raise ValueError(it["name"])
-            plates.append(pl)
-    return plates
+    """Pack into each allowed layout size; keep whichever needs the fewest plates."""
+    best = None
+    for cw, ch in containers(printer):
+        plates, ok = [], True
+        for it in sorted(items, key=lambda i: -i["w"] * i["h"]):
+            for pl in plates:
+                if pl.place(it, it["w"], it["h"]):
+                    break
+            else:
+                pl = Plate(cw + GAP, ch + GAP)
+                if not pl.place(it, it["w"], it["h"]):
+                    ok = False
+                    break
+                plates.append(pl)
+        if ok and (best is None or len(plates) < len(best)):
+            best = plates
+    return best
+
+
+def fits(item, printer):
+    return any(pack([item], p) for p in [printer])
 
 
 def color_group(name):
@@ -141,28 +169,30 @@ def main():
     a = ap.parse_args()
 
     items = collect(a.paths)
-    bw, bh = BEDS[a.first]
-    fits = lambda i: min(i["w"], i["h"]) <= min(bw, bh) - 2 * MARGIN and max(i["w"], i["h"]) <= max(bw, bh) - 2 * MARGIN
-    groups = [(a.first, [i for i in items if fits(i)]), (a.overflow, [i for i in items if not fits(i)])]
+    groups = [(a.first, [i for i in items if fits(i, a.first)]), (a.overflow, [i for i in items if not fits(i, a.first)])]
     a.out.mkdir(parents=True, exist_ok=True)
-    for old in a.out.glob("*_plate*_*.stl"):
+    for old in list(a.out.glob("*_plate*_*.stl")) + list(a.out.glob("*_plate*/*.stl")):
         old.unlink()
-    lines = [f"# Plates for {a.out.name}", "", "Load all of a plate's files together in Bambu Studio (Yes to one object "
-             "with multiple parts), then set each part's filament: bodies_sae, bodies_metric, bodies_mixed, labels.", ""]
+    lines = [f"# Plates for {a.out.name}", "", "Each plate has its own folder. Load ONE folder at a time in Bambu Studio: "
+             "select all its files, Yes to one object with multiple parts, then set each part's filament "
+             "(bodies_sae, bodies_metric, bodies_mixed, labels). Don't re-arrange; if Bambu Studio warns about the "
+             "excluded area, drag the object toward the back right until the warning clears.", ""]
     for printer, group in groups:
         if not group:
             continue
         for n, pl in enumerate(pack(group, printer), 1):
             tag = f"{printer}_plate{n}"
+            folder = a.out / tag
+            folder.mkdir(exist_ok=True)
             placed = [(color_group(it["name"]), place_mesh(it["body"], it, x, y, r)) for it, x, y, r in pl.items]
             for grp in ("sae", "metric", "mixed"):
                 meshes = [m for g, m in placed if g == grp]
                 if meshes:
-                    trimesh.util.concatenate(meshes).export(a.out / f"{tag}_bodies_{grp}.stl")
+                    trimesh.util.concatenate(meshes).export(folder / f"{tag}_bodies_{grp}.stl")
             body = trimesh.util.concatenate([m for _, m in placed])
             labs = [place_mesh(it["labels"], it, x, y, r) for it, x, y, r in pl.items if it["labels"] is not None]
             if labs:
-                trimesh.util.concatenate(labs).export(a.out / f"{tag}_labels.stl")
+                trimesh.util.concatenate(labs).export(folder / f"{tag}_labels.stl")
             lo, hi = body.bounds
             used = sum(it["w"] * it["h"] for it, *_ in pl.items) / (BEDS[printer][0] * BEDS[printer][1])
             names = ", ".join(f"{it['name']} [{color_group(it['name'])}]{' (rotated)' if r else ''}" for it, x, y, r in pl.items)
