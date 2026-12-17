@@ -194,6 +194,7 @@ def main():
     ap.add_argument("--csv", type=Path, default=REPO / "reference" / "sockets.csv")
     ap.add_argument("--printer", choices=PRINTERS, default="h2d")
     ap.add_argument("--rows", type=int, help="force a row count (default: smallest bin)")
+    ap.add_argument("--system", help="only build this system (e.g. SAE, metric, 'hex SAE')")
     ap.add_argument("--post-fit", type=float, default=POST_FIT, help="post undersize vs nominal drive, mm")
     ap.add_argument("--post-h", type=float, default=POST_H)
     ap.add_argument("--no-rings", dest="rings", action="store_false")
@@ -208,6 +209,10 @@ def main():
     max_nx = int(PRINTERS[a.printer] // gf.GRID)
 
     systems = list(dict.fromkeys(s["system"] for s in sockets))
+    if a.system:
+        systems = [x for x in systems if x.lower() == a.system.lower()]
+        if not systems:
+            raise SystemExit(f"No system {a.system!r} in {a.module}")
     for system in systems:
         group = [s for s in sockets if s["system"] == system]
         missing = [s["size"] for s in group if s["od"] is None]

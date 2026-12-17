@@ -63,37 +63,37 @@ S-38,3/8,metric,17 mm,17,23.5,,28.8,measured 2026-12-17; widest OD
 S-38,3/8,metric,18 mm,18,24.3,,29.6,measured 2026-12-17; widest OD
 S-38,3/8,metric,19 mm,19,25.6,,29.0,measured 2026-12-17; widest OD
 S-38,3/8,metric,21 mm,21,27.9,,29.3,measured 2026-12-17; widest OD
-D-38,3/8,SAE,1/4,1/4,16.7,,45.8,measured 2026-12-17; widest OD
-D-38,3/8,SAE,5/16,5/16,16.7,,45.8,measured 2026-12-17; widest OD
-D-38,3/8,SAE,3/8,3/8,16.7,,46.0,measured 2026-12-17; widest OD
-D-38,3/8,SAE,7/16,7/16,16.6,,45.6,measured 2026-12-17; widest OD
-D-38,3/8,SAE,1/2,1/2,18.6,,45.8,measured 2026-12-17; widest OD; length digit overwritten (45.3 or 45.8)
-D-38,3/8,SAE,9/16,9/16,19.6,,50.2,measured 2026-12-17; widest OD
-D-38,3/8,SAE,5/8,5/8,22.2,,53.2,measured 2026-12-17; widest OD
-D-38,3/8,SAE,11/16,11/16,24.4,,55.9,measured 2026-12-17; widest OD
-D-38,3/8,SAE,3/4,3/4,25.9,,56.3,measured 2026-12-17; widest OD
-D-38,3/8,SAE,13/16,13/16,27.8,,63.6,measured 2026-12-17; widest OD
-D-38,3/8,SAE,7/8,7/8,29.9,,63.8,measured 2026-12-17; widest OD
-D-38,3/8,metric,10 mm,10,16.7,,45.6,measured 2026-12-17; widest OD
-D-38,3/8,metric,11 mm,11,16.6,,45.7,measured 2026-12-17; widest OD
-D-38,3/8,metric,12 mm,12,17.2,,45.7,measured 2026-12-17; widest OD
-D-38,3/8,metric,13 mm,13,18.5,,,deep 13 mm not measured on 2026-12-17; OD is a stand-in from the shallow 13 mm [measure]
-D-38,3/8,metric,14 mm,14,19.8,,50.2,measured 2026-12-17; widest OD
-D-38,3/8,metric,15 mm,15,20.5,,53.1,measured 2026-12-17; widest OD
-D-38,3/8,metric,16 mm,16,22.3,,52.7,measured 2026-12-17; widest OD
-D-38,3/8,metric,17 mm,17,23.8,,56.2,measured 2026-12-17; widest OD
-D-38,3/8,metric,18 mm,18,24.4,,55.9,measured 2026-12-17; widest OD
-D-38,3/8,metric,19 mm,19,25.7,,56.0,measured 2026-12-17; widest OD
-D-38,3/8,metric,21 mm,21,27.7,,63.5,measured 2026-12-17; widest OD
-B-38,3/8,hex SAE,5/32 hex,5/32,,,,not measured yet
-B-38,3/8,hex SAE,3/16 hex,3/16,,,,not measured yet
-B-38,3/8,hex SAE,1/4 hex,1/4,,,,not measured yet
-B-38,3/8,hex SAE,5/16 hex,5/16,,,,not measured yet
-B-38,3/8,hex metric,4 mm hex,4,,,,not measured yet
-B-38,3/8,hex metric,5 mm hex,5,,,,not measured yet
-B-38,3/8,hex metric,6 mm hex,6,,,,not measured yet
-B-38,3/8,hex metric,7 mm hex,7,,,,not measured yet
-B-38,3/8,hex metric,8 mm hex,8,,,,not measured yet
+D-38,3/8,SAE,1/4,1/4,16.69,,45.64,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,SAE,5/16,5/16,16.76,,45.71,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,SAE,3/8,3/8,16.66,,46.00,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,SAE,7/16,7/16,16.56,,45.49,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,SAE,1/2,1/2,18.55,,45.79,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,SAE,9/16,9/16,19.50,,50.13,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,SAE,5/8,5/8,22.02,,53.14,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,SAE,11/16,11/16,24.30,,55.79,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,SAE,3/4,3/4,25.90,,56.20,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,SAE,13/16,13/16,27.76,,63.43,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,SAE,7/8,7/8,29.86,,63.60,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,metric,10 mm,10,16.70,,45.54,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,metric,11 mm,11,16.70,,45.85,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,metric,12 mm,12,17.24,,45.65,"measured 2026-12-17 (page 2, two decimals); widest OD; 12 mm length last digit unclear (45.63 or 45.65)"
+D-38,3/8,metric,13 mm,13,18.57,,45.71,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,metric,14 mm,14,19.54,,50.05,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,metric,15 mm,15,20.40,,53.00,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,metric,16 mm,16,22.18,,52.71,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,metric,17 mm,17,23.43,,56.15,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,metric,18 mm,18,24.51,,55.98,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,metric,19 mm,19,25.70,,56.04,"measured 2026-12-17 (page 2, two decimals); widest OD"
+D-38,3/8,metric,21 mm,21,27.71,,63.38,"measured 2026-12-17 (page 2, two decimals); widest OD"
+B-38,3/8,hex SAE,5/32 hex,5/32,17.88,,48.43,"measured 2026-12-17 (page 2, two decimals); widest OD"
+B-38,3/8,hex SAE,3/16 hex,3/16,17.9,,48.43,"measured 2026-12-17 (page 2, two decimals); widest OD"
+B-38,3/8,hex SAE,1/4 hex,1/4,17.88,,48.43,"measured 2026-12-17 (page 2, two decimals); widest OD; marked same as above"
+B-38,3/8,hex SAE,5/16 hex,5/16,17.88,,48.43,"measured 2026-12-17 (page 2, two decimals); widest OD; marked same as above"
+B-38,3/8,hex metric,4 mm hex,4,17.88,,48.43,"measured 2026-12-17 (page 2, two decimals); widest OD"
+B-38,3/8,hex metric,5 mm hex,5,17.88,,48.43,"measured 2026-12-17 (page 2, two decimals); widest OD; marked same as above"
+B-38,3/8,hex metric,6 mm hex,6,17.88,,48.43,"measured 2026-12-17 (page 2, two decimals); widest OD; marked same as above"
+B-38,3/8,hex metric,7 mm hex,7,17.88,,48.43,"measured 2026-12-17 (page 2, two decimals); widest OD; marked same as above"
+B-38,3/8,hex metric,8 mm hex,8,17.88,,48.43,"measured 2026-12-17 (page 2, two decimals); widest OD; marked same as above"
 B-38,3/8,Torx,T10,T10,18.0,,48.9,measured 2026-12-17; widest OD (includes bit)
 B-38,3/8,Torx,T15,T15,18.0,,49.2,measured 2026-12-17; widest OD (includes bit)
 B-38,3/8,Torx,T20,T20,18.1,,49.2,measured 2026-12-17; widest OD (includes bit)
