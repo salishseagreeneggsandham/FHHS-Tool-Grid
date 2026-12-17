@@ -125,7 +125,7 @@ def _row_depth(row):
 def plan(sockets, max_nx, rows=None):
     """Pick the row count that gives the smallest bin that fits on the bed."""
     best = None
-    for k in ([rows] if rows else range(1, len(sockets) + 1)):
+    for k in ([min(rows, len(sockets))] if rows else range(1, len(sockets) + 1)):
         chunks = _chunks(sockets, k)
         length = max(_row_length(c)[1] for c in chunks)
         depth = sum(_row_depth(c) for c in chunks) + GAP * (k - 1) + 2 * EDGE
@@ -223,7 +223,7 @@ def main():
             print(f"{a.module} {system}: PREVIEW, blank ODs filled with {a.placeholder_od} mm. Do not print as the real module.")
         out.mkdir(parents=True, exist_ok=True)
         body, labels, (nx, ny, k) = build(group, max_nx, a.rows, a.post_fit, a.post_h, a.rings)
-        name = f"{a.module.lower().replace('-', '')}_{system.lower()}_{nx}x{ny}"
+        name = f"{a.module.lower().replace('-', '')}_{system.lower().replace(' ', '_')}_{nx}x{ny}"
         for part, shape in (("body", body), ("labels", labels)):
             cq.exporters.export(shape, str(out / f"{name}_{part}.stl"))
             if a.step:

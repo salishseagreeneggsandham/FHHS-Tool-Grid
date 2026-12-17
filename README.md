@@ -38,8 +38,9 @@ Not tested yet:
 |---|---|
 | Baseplate, H2D tiles | Tested |
 | S-14: 1/4 in shallow SAE and metric | Printed, in use |
-| D-14: 1/4 in deep | Generated, ready to print |
-| 3/8 in sockets (shallow, deep, bit, spark plug) | Planned |
+| D-14: 1/4 in deep | Printed, in use |
+| 3/8 in sockets: shallow, deep, Torx bit, spark plug | Generated, ready to print |
+| 3/8 in hex bit sockets | Waiting on measurements |
 | 1/2 in sockets (shallow, deep) | Planned |
 | Ratchets, extensions, adapters | Planned |
 | Combination wrenches | Planned |
