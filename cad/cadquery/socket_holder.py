@@ -122,11 +122,26 @@ def _row_depth(row):
     return max(s["od"] for s in row) + LABEL_GAP + FONT
 
 
-def plan(sockets, max_nx, rows=None):
-    """Pick the row count that gives the smallest bin that fits on the bed."""
+def _system_chunks(sockets):
+    """Row options that never mix systems: each system gets its own row(s)."""
+    groups = {}
+    for s in sockets:
+        groups.setdefault(s["system"], []).append(s)
+    groups = list(groups.values())
+    for per_row in range(max(len(g) for g in groups), 0, -1):
+        yield [c for g in groups for c in _chunks(g, math.ceil(len(g) / per_row))]
+
+
+def plan(sockets, max_nx, rows=None, by_system=False):
+    """Pick the row count that gives the smallest bin that fits on the bed.
+    With by_system, rows never mix systems (for a combined bin)."""
     best = None
-    for k in ([min(rows, len(sockets))] if rows else range(1, len(sockets) + 1)):
-        chunks = _chunks(sockets, k)
+    if by_system:
+        options = list(_system_chunks(sockets))
+    else:
+        options = [_chunks(sockets, k) for k in ([min(rows, len(sockets))] if rows else range(1, len(sockets) + 1))]
+    for chunks in options:
+        k = len(chunks)
         length = max(_row_length(c)[1] for c in chunks)
         depth = sum(_row_depth(c) for c in chunks) + GAP * (k - 1) + 2 * EDGE
         nx = math.ceil((length + gf.BIN_CLEAR) / gf.GRID)
@@ -141,10 +156,10 @@ def plan(sockets, max_nx, rows=None):
     return best[1:]
 
 
-def build(sockets, max_nx, rows=None, fit=POST_FIT, post_h=POST_H, rings=True):
+def build(sockets, max_nx, rows=None, fit=POST_FIT, post_h=POST_H, rings=True, by_system=False):
     for s in sockets:
         s["lw"] = label_width(s["label"])
-    k, nx, ny, chunks = plan(sockets, max_nx, rows)
+    k, nx, ny, chunks = plan(sockets, max_nx, rows, by_system)
     w, d = nx * gf.GRID - gf.BIN_CLEAR, ny * gf.GRID - gf.BIN_CLEAR
     x0, y0 = gf.BIN_CLEAR / 2, gf.BIN_CLEAR / 2
 
@@ -192,9 +207,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--module", default="S-14")
     ap.add_argument("--csv", type=Path, default=REPO / "reference" / "sockets.csv")
-    ap.add_argument("--printer", choices=PRINTERS, default="h2d")
+    ap.add_argument("--printer", choices=PRINTERS, default="x1c",
+                    help="largest bin allowed: x1c (5 x 5, default) or h2d (7 x 7)")
     ap.add_argument("--rows", type=int, help="force a row count (default: smallest bin)")
     ap.add_argument("--system", help="only build this system (e.g. SAE, metric, 'hex SAE')")
+    ap.add_argument("--combine", action="store_true",
+                    help="one bin for every system in the module, each system on its own row(s)")
     ap.add_argument("--post-fit", type=float, default=POST_FIT, help="post undersize vs nominal drive, mm")
     ap.add_argument("--post-h", type=float, default=POST_H)
     ap.add_argument("--no-rings", dest="rings", action="store_false")
@@ -213,8 +231,10 @@ def main():
         systems = [x for x in systems if x.lower() == a.system.lower()]
         if not systems:
             raise SystemExit(f"No system {a.system!r} in {a.module}")
-    for system in systems:
-        group = [s for s in sockets if s["system"] == system]
+    jobs = [(x, [s for s in sockets if s["system"] == x]) for x in systems]
+    if a.combine:
+        jobs = [("combined", [s for s in sockets if s["system"] in systems])]
+    for system, group in jobs:
         missing = [s["size"] for s in group if s["od"] is None]
         out = a.out
         if missing:
@@ -227,7 +247,7 @@ def main():
             out = a.out / "PREVIEW"
             print(f"{a.module} {system}: PREVIEW, blank ODs filled with {a.placeholder_od} mm. Do not print as the real module.")
         out.mkdir(parents=True, exist_ok=True)
-        body, labels, (nx, ny, k) = build(group, max_nx, a.rows, a.post_fit, a.post_h, a.rings)
+        body, labels, (nx, ny, k) = build(group, max_nx, a.rows, a.post_fit, a.post_h, a.rings, a.combine)
         name = f"{a.module.lower().replace('-', '')}_{system.lower().replace(' ', '_')}_{nx}x{ny}"
         for part, shape in (("body", body), ("labels", labels)):
             cq.exporters.export(shape, str(out / f"{name}_{part}.stl"))

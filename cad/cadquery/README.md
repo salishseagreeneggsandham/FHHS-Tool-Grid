@@ -16,6 +16,12 @@ Parametric generators for FHHS ToolGrid. All dimensions are in millimetres.
 
 ## Socket holders
 
+Pack finished bins onto X1C plates (H2D for overflow):
+
+    python ../../scripts/plate_pack.py ../../stl/s38_threeeighths_shallow ../../stl/d38_threeeighths_deep --out ../../stl/plates/my_set
+
+Combine every system of a module into one bin, each system on its own rows: `--combine`. One system only: `--system "hex SAE"`.
+
 Measuring sheet for any modules in the CSV (needs reportlab):
 
     python ../../scripts/measuring_sheet.py --modules S-38 D-38 B-38 SP-38 --title "3/8 in Sockets" --out sheet.pdf

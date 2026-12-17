@@ -80,6 +80,13 @@ The table above assumes deep and bit sockets lie flat (about 207 units), which i
 - Labels: embossed or multicolor size text on every position.
 - Socket holders are sized from the drive square plus each socket's outside diameter, so the main measurement job is the outside diameter and length of each socket.
 
+## Print workflow (decided Dec 17, 2026)
+- The X1C is the main printer. Bins are designed to fit it (5 x 5 grid squares at most), and the H2D takes anything bigger.
+- `scripts/plate_pack.py` packs a set of finished bins onto as few X1C plates as possible, rotating bins when that helps, and sends bins too big for the X1C to H2D plates. For each plate it writes a bodies STL and a labels STL, already arranged, plus a `plates.md` list.
+- In Bambu Studio: load a plate's two files together, Yes to one object with multiple parts, labels part on the second filament. Don't re-arrange.
+- 3/8 in set (Dec 17, 2026): `stl/plates/three_eighths/`, 2 X1C plates for all six 3/8 in bins.
+- The post fit (-0.2) was tested on the H2D. Print one small fit coupon on the X1C before the first full plate to confirm it holds there too.
+
 ## 5. Sequence
 
 Each phase has a deliverable and a "done when" test.
@@ -126,7 +133,7 @@ Each phase has a deliverable and a "done when" test.
 - 3/8 in generated (Dec 17, 2026), all with `--post-fit -0.2` (default):
   - `stl/s38_threeeighths_shallow/`: S-38 SAE and metric, each 4 x 2, 2 rows (6 small in front, 5 large behind). `--rows 2`.
   - `stl/d38_threeeighths_deep/`: D-38 SAE and metric, each 4 x 2, same layout. Tallest stack about 72 mm. `--rows 2`.
-  - `stl/b38_threeeighths_bit/`: B-38 Torx, 3 x 2, 2 rows of 4 (`--rows 2 --system Torx`); hex SAE (4) and hex metric (5), 3 x 1 each, which stack to the same 3 x 2 footprint as the Torx bin. `socket_holder.py --system` builds one system at a time so each can have its own row count.
+  - `stl/b38_threeeighths_bit/b38_combined_3x3_*`: all 17 bit sockets in one 3 x 3 bin (`--combine`), one row each for hex SAE and hex metric, two rows of Torx. Replaced three smaller bins (Dec 17, 2026): fewer pieces and 9 grid squares instead of 12. Metric hex labels read 4mm to 8mm so they can't be mistaken for the SAE row.
   - `stl/sp38_threeeighths_sparkplug/`: SP-38, 3 x 1. Tallest stack about 78 mm.
   - Suggested placement, matching the 1/4 in block: columns 5 to 12. SAE in front (S-38 SAE columns 5 to 8, D-38 SAE columns 9 to 12, rows 1 to 2), metric behind (rows 3 to 4). Bit and spark plug bins behind those (rows 5 to 6). 1/2 in goes to the right (columns 13 to 19).
 - Done when: Drawer A holds all 146 sockets (including bit and spark plug sockets).
