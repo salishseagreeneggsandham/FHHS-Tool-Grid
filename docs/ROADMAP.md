@@ -137,6 +137,8 @@ Each phase has a deliverable and a "done when" test.
   - `stl/b38_threeeighths_bit/b38_combined_3x3_*`: all 17 bit sockets in one 3 x 3 bin (`--combine`), one row each for hex SAE and hex metric, two rows of Torx. Replaced three smaller bins (Dec 17, 2026): fewer pieces and 9 grid squares instead of 12. Metric hex labels read 4mm to 8mm so they can't be mistaken for the SAE row.
   - `stl/sp38_threeeighths_sparkplug/`: SP-38, 3 x 1. Tallest stack about 78 mm.
   - Suggested placement, matching the 1/4 in block: columns 5 to 12. SAE in front (S-38 SAE columns 5 to 8, D-38 SAE columns 9 to 12, rows 1 to 2), metric behind (rows 3 to 4). Bit and spark plug bins behind those (rows 5 to 6). 1/2 in goes to the right (columns 13 to 19).
+- 3/8 in printed (Dec 18, 2026): both X1C plates printed (the X1C has an AMS, so two-color plates work). First prints on the X1C, so also the first check of the -0.2 post fit on that printer.
+- 1/2 in prep (Dec 18, 2026): oversize post fit coupon `stl/fit_test/fit_post_12in_over_*` (posts 12.80 to 13.20 mm, labeled -0.1 to -0.5) and a 2-page measuring sheet for S-12 and D-12 (40 sockets). Sizes from DEWALT's list are in `reference/sockets.csv` with blank measurements. `post_fit_coupon.py` now insets the outer posts so wide 1/2 in posts stay inside the bin.
 - Done when: Drawer A holds all 146 sockets (including bit and spark plug sockets).
 
 ### Phase 4: Drawer B, drivers

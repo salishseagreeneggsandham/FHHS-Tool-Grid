@@ -32,11 +32,12 @@ FITS = [0.0, 0.1, 0.2, 0.3, 0.4]
 def coupon(drive, post_h=POST_H, fits=FITS):
     nx, ny = 2, 1
     w = nx * gf.GRID
-    pitch = (w - 12) / (len(fits) - 1)
+    x0 = max(6.0, (DRIVES[drive] - min(fits)) / 2 + 2.5)   # keep the largest post inside the bin
+    pitch = (w - 2 * x0) / (len(fits) - 1)
     body = gf.platform(nx, ny, TOP)
     posts, labels = [], []
     for i, fit in enumerate(fits):
-        x = 6 + i * pitch
+        x = x0 + i * pitch
         posts.append(drive_post(drive, fit, post_h).translate((x, gf.GRID / 2 + 5, TOP)).val())
         labels.append(label_solid(f"{fit:.1f}").translate((x, gf.GRID / 2 - 9, TOP)).val())
     body = body.union(cq.Workplane("XY").add(posts).combine())
